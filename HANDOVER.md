@@ -30,7 +30,7 @@ the `src`. All are free for commercial use (Unsplash / Pexels licences).
 
 **4. The testimonial form needs one activation click.**
 `submit-a-testimonial.html` emails each submission to
-`josh@aureliantech.co` through FormSubmit (formsubmit.co), sent in the
+`gina@nuevobridgeslaw.com` through FormSubmit (formsubmit.co), sent in the
 background by `assets/js/testimonial-form.js`. The first submission from
 the live domain makes FormSubmit send an activation email to that
 address; nothing is delivered until the link in it is clicked. To change
