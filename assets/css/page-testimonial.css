@@ -126,6 +126,48 @@
   max-width: 62ch;
 }
 
+/* Honeypot: off-screen rather than display:none, which some bots skip. */
+.page-testimonial .tform__honey {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.page-testimonial .tform[hidden],
+.page-testimonial .tform__status[hidden],
+.page-testimonial .tform-done[hidden] { display: none; }
+.page-testimonial .tform__submit:disabled { opacity: 0.6; cursor: default; }
+.page-testimonial .tform__status {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+.page-testimonial .tform__status.is-error { color: var(--color-crimson); }
+
+/* Shown in place of the form once it has sent. */
+.page-testimonial .tform-done {
+  padding-top: clamp(20px, 2.6vw, 30px);
+  border-top: 2px solid var(--color-crimson);
+}
+.page-testimonial .tform-done:focus { outline: none; }
+.page-testimonial .tform-done__title {
+  margin: 0 0 10px;
+  font-family: var(--font-display, var(--font-body));
+  font-size: clamp(24px, 2.6vw, 32px);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--color-ink);
+}
+.page-testimonial .tform-done__text {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--color-ink);
+  max-width: 52ch;
+}
+
 /* ============================================================
    MOBILE
    ============================================================ */

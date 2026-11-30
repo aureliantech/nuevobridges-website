@@ -28,10 +28,14 @@ for a law firm's live site — a third party can change or remove the file.
 Download each at full resolution, drop it in `assets/images/`, and swap
 the `src`. All are free for commercial use (Unsplash / Pexels licences).
 
-**4. The testimonial form has no endpoint.**
-`submit-a-testimonial.html` posts to `#`. Point it at Clio, Formspree, or
-a mail script. Field names are `name`, `email`, `phone`, `testimonial`,
-`rating`, `consent`.
+**4. The testimonial form needs one activation click.**
+`submit-a-testimonial.html` emails each submission to
+`josh@aureliantech.co` through FormSubmit (formsubmit.co), sent in the
+background by `assets/js/testimonial-form.js`. The first submission from
+the live domain makes FormSubmit send an activation email to that
+address; nothing is delivered until the link in it is clicked. To change
+the recipient, change the address in the form's `action`. Field names are
+`name`, `email`, `phone`, `testimonial`, `rating`, `consent`.
 
 ---
 

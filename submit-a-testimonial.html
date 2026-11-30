@@ -178,10 +178,18 @@
           <h2 class="copy-h2">Tell us how it went.</h2>
         </div>
 
-        <!-- The form has no endpoint yet. Point `action` at the intake
-             handler (Clio, Formspree, or a mail script) before launch;
-             the field names below are ready to receive. -->
-        <form class="tform reveal" method="post" action="#" novalidate>
+        <!-- Submissions are emailed to josh@aureliantech.co through
+             FormSubmit (formsubmit.co). assets/js/testimonial-form.js sends
+             the form in the background and shows the thank-you message
+             below; without JavaScript the form posts straight to the
+             `action` URL. To change the recipient, change the address in
+             `action` - the script reads it from there. -->
+        <form class="tform reveal" method="post" action="https://formsubmit.co/josh@aureliantech.co" data-testimonial-form>
+          <input type="hidden" name="_subject" value="New testimonial — NuevoBridges Law website" />
+          <input type="hidden" name="_template" value="table" />
+          <!-- Honeypot: hidden from people, filled in by bots. -->
+          <input class="tform__honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
           <div class="tfield">
             <label class="tfield__label" for="t-name">Name</label>
             <input class="tfield__input" type="text" id="t-name" name="name" autocomplete="name" />
@@ -208,11 +216,13 @@
           </div>
 
           <div class="tconsent">
-            <input class="tconsent__box" type="checkbox" id="t-consent" name="consent" required />
+            <input class="tconsent__box" type="checkbox" id="t-consent" name="consent" value="Yes" required />
             <label class="tconsent__label" for="t-consent">You may publish this on the website, with my first name and last initial.</label>
           </div>
 
           <button class="cta-btn lg tform__submit" type="submit">Send testimonial</button>
+
+          <p class="tform__status" data-form-status role="status" aria-live="polite" hidden></p>
 
           <p class="tform__note">
             Every case is different, and one person&rsquo;s result does not predict anyone else&rsquo;s.
@@ -220,6 +230,11 @@
             confidential details about a matter.
           </p>
         </form>
+
+        <div class="tform-done" data-form-done tabindex="-1" hidden>
+          <h3 class="tform-done__title">Thank you.</h3>
+          <p class="tform-done__text">Your testimonial has been sent. We read every one, and we are grateful you took the time.</p>
+        </div>
       </div>
     </section>
   </main>
@@ -269,6 +284,7 @@
   <script src="/assets/js/cursor.js" defer></script>
   <script src="/assets/js/drawer.js" defer></script>
   <script src="/assets/js/faq.js" defer></script>
+  <script src="/assets/js/testimonial-form.js" defer></script>
   <script src="/assets/js/reveal.js" defer></script>
 </body>
 </html>
