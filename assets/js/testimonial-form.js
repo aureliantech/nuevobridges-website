@@ -1,37 +1,23 @@
 /* NuevoBridges — testimonial form: send in the background, thank in place.
 
-   The form's `action` is a FormSubmit address (formsubmit.co/<email>),
-   which emails each submission to that inbox. This script posts the same
-   fields to FormSubmit's /ajax/ endpoint so the visitor stays on the page.
-
-   If the background request fails or takes longer than TIMEOUT_MS, the
-   form is posted the ordinary way instead (a full page navigation to
-   FormSubmit, which then returns the visitor here with ?sent=1). If this
-   script fails to load at all, the form still posts normally. */
+   The form posts to Web3Forms (api.web3forms.com), which emails the
+   submission to the inbox tied to the form's hidden `access_key`. This
+   script sends the same fields in the background so the visitor stays on
+   the page. If this script fails to load, the form still posts normally
+   and Web3Forms shows its own confirmation page. */
 (function () {
-  var TIMEOUT_MS = 10000;
+  var TIMEOUT_MS = 20000;
+  var FAILED = "Sorry, that did not send. Please try again in a moment, or call the office.";
+  var NOT_SET_UP = "Sorry, this form is not set up yet. Please call the office.";
 
   var form = document.querySelector("[data-testimonial-form]");
-  if (!form) return;
+  if (!form || !window.fetch) return;
 
   var status = form.querySelector("[data-form-status]");
   var button = form.querySelector('[type="submit"]');
   var done = document.querySelector("[data-form-done]");
   var buttonLabel = button ? button.textContent : "";
   var sending = false;
-
-  /* Returning from the ordinary-post fallback. */
-  if (/[?&]sent=1(&|$)/.test(location.search)) {
-    showDone();
-    return;
-  }
-
-  if (!window.fetch) return;
-
-  var endpoint = form.getAttribute("action").replace(
-    /^https:\/\/formsubmit\.co\/(?!ajax\/)/,
-    "https://formsubmit.co/ajax/"
-  );
 
   function say(message, isError) {
     if (!status) return;
@@ -48,30 +34,12 @@
   }
 
   function showDone() {
+    form.reset();
     form.hidden = true;
     if (done) {
       done.hidden = false;
       done.focus();
     }
-  }
-
-  function track() {
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ event: "testimonial_submit", form_name: "testimonial" });
-  }
-
-  /* Ordinary form post. form.submit() does not fire the submit event, so
-     this cannot loop back into the handler below. */
-  function postNormally() {
-    if (/^https?:$/.test(location.protocol)) {
-      var next = document.createElement("input");
-      next.type = "hidden";
-      next.name = "_next";
-      next.value = location.origin + location.pathname + "?sent=1#form";
-      form.appendChild(next);
-    }
-    track();
-    form.submit();
   }
 
   form.addEventListener("submit", function (e) {
@@ -88,60 +56,52 @@
       data[key] = typeof value === "string" ? value.trim() : value;
     });
 
-    /* A filled honeypot is a bot. Pretend it worked and send nothing. */
-    if (data._honey) {
-      form.reset();
+    if (!data.access_key || /YOUR_ACCESS_KEY/i.test(data.access_key)) {
+      if (window.console) console.error("[testimonial-form] No Web3Forms access key set in the form's hidden access_key field.");
+      say(NOT_SET_UP, true);
+      return;
+    }
+
+    /* A ticked honeypot is a bot. Pretend it worked and send nothing. */
+    if (data.botcheck) {
       showDone();
       return;
     }
-    delete data._honey;
-
-    data.page = location.href;
 
     say("");
     setSending(true);
 
     var controller = window.AbortController ? new AbortController() : null;
-    var settled = false;
     var timer = window.setTimeout(function () {
-      if (settled) return;
-      settled = true;
       if (controller) controller.abort();
-      postNormally();
     }, TIMEOUT_MS);
 
-    fetch(endpoint, {
+    fetch(form.getAttribute("action"), {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(data),
       signal: controller ? controller.signal : undefined
     })
       .then(function (res) {
-        return res.json().catch(function () { return {}; }).then(function (body) {
-          var ok = res.ok && String(body.success) !== "false";
-          if (!ok) throw new Error(body.message || "Request failed (" + res.status + ")");
+        return res.json().catch(function () { return null; }).then(function (body) {
+          var ok = res.ok && (!body || body.success !== false);
+          if (ok) return;
+          var detail = body && (body.message || (body.body && body.body.message) || body.error);
+          throw new Error((detail || "Request failed") + " (" + res.status + ")");
         });
       })
       .then(function () {
-        if (settled) return;
-        settled = true;
         window.clearTimeout(timer);
         setSending(false);
-        form.reset();
         showDone();
-        track();
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: "testimonial_submit", form_name: "testimonial" });
       })
       .catch(function (err) {
-        if (settled) return;
-        settled = true;
         window.clearTimeout(timer);
-        if (window.console) console.error("[testimonial-form] background send failed, posting normally:", err);
-        postNormally();
+        if (window.console) console.error("[testimonial-form]", err);
+        setSending(false);
+        say(FAILED, true);
       });
-  });
-
-  /* Restore the button if the visitor comes back with the Back button. */
-  window.addEventListener("pageshow", function () {
-    setSending(false);
   });
 })();

@@ -178,17 +178,19 @@
           <h2 class="copy-h2">Tell us how it went.</h2>
         </div>
 
-        <!-- Submissions are emailed to gina@nuevobridgeslaw.com through
-             FormSubmit (formsubmit.co). assets/js/testimonial-form.js sends
-             the form in the background and shows the thank-you message
-             below; without JavaScript the form posts straight to the
-             `action` URL. To change the recipient, change the address in
-             `action` - the script reads it from there. -->
-        <form class="tform reveal" method="post" action="https://formsubmit.co/gina@nuevobridgeslaw.com" data-testimonial-form>
-          <input type="hidden" name="_subject" value="New testimonial — NuevoBridges Law website" />
-          <input type="hidden" name="_template" value="table" />
-          <!-- Honeypot: hidden from people, filled in by bots. -->
-          <input class="tform__honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <!-- Submissions are emailed through Web3Forms (web3forms.com).
+             The access key below decides which inbox receives them; the
+             address itself is not in this file. To change the recipient,
+             create a key for the new address at web3forms.com and replace
+             the value of `access_key`.
+             assets/js/testimonial-form.js sends the form in the background
+             and shows the thank-you message below; without JavaScript the
+             form posts straight to Web3Forms. -->
+        <form class="tform reveal" method="post" action="https://api.web3forms.com/submit" data-testimonial-form>
+          <input type="hidden" name="access_key" value="466ade64-1645-4407-b64b-76059d7c5401" />
+          <input type="hidden" name="subject" value="New testimonial — NuevoBridges Law website" />
+          <!-- Honeypot: hidden from people, ticked by bots. -->
+          <input class="tform__honey" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
           <div class="tfield">
             <label class="tfield__label" for="t-name">Name</label>
