@@ -18,11 +18,17 @@ var AURELIAN_CONFIG = {
   // CallRail → Settings → Integrations → JavaScript Snippet
   // Snippet looks like: //cdn.callrail.com/companies/COMPANY/SWAP/12/swap.js
   callrail_company: '560038759',
-  callrail_swap: '6f844cb78379c6dccaf6',
+  //
+  // NUMBER SWAPPING IS OFF. callrail_swap is blank on purpose so CallRail's
+  // swap.js never loads and every visitor sees the one main number,
+  // 575-237-6575, everywhere on the site. tracking.js will log
+  // "config missing required keys: callrail_swap" in the console; that is
+  // expected. To turn swapping back on, restore: '6f844cb78379c6dccaf6'
+  callrail_swap: '',
 
   // The firm's REAL number(s). Any format — comparison is digits-only.
-  // A string, or an array like ['+15555550142', '+15555550188'] for multi-line firms.
-  house_number: '+15752054084',
+  // A string, or an array of strings for multi-line firms.
+  house_number: '+15752376575',
 
   // GDPR. true → EEA/UK visitors are gated until they consent.
   // US visitors are unaffected either way.
