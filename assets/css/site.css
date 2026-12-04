@@ -1980,3 +1980,93 @@ html.vp-embed .vp-chrome {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+
+
+/* —— Client review (Vivian M.) ——
+   One quote, shown on the homepage, ICE detention, H-2A and About pages.
+   Each page shows a short excerpt; clicking the quote opens more of her
+   words (assets/js/review.js). Her words are never edited: an ellipsis
+   marks anything left out. */
+.review-stars { display: flex; gap: 3px; color: var(--color-crimson); }
+.review-stars svg { display: block; width: 13px; height: 13px; }
+.review-quote {
+  cursor: pointer;
+  overflow: hidden;
+  outline: none;
+  border-radius: 2px;
+  transition: height 0.6s cubic-bezier(0.22, 0.7, 0.18, 1);
+}
+.review-quote p {
+  margin: 0;
+  font-family: var(--font-display);
+  color: var(--color-ink);
+  text-wrap: pretty;
+  transition: color 0.3s ease;
+}
+.review-quote__long p + p { margin-top: 0.8em; }
+.review-quote__tog {
+  display: inline-grid;
+  place-items: center;
+  width: 1.05em;
+  height: 1.05em;
+  margin-left: 0.15em;
+  vertical-align: -0.12em;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--navy-200);
+  color: var(--color-navy);
+  transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.5s cubic-bezier(0.22, 0.7, 0.18, 1);
+}
+.review-quote__tog svg { width: 58%; height: 58%; }
+.review-quote:hover .review-quote__tog,
+.review-quote:focus-visible .review-quote__tog { background: var(--color-navy); color: var(--color-paper); box-shadow: none; }
+.review-quote:hover p { color: var(--navy-900); }
+.review-quote:focus-visible { box-shadow: 0 0 0 2px var(--color-paper), 0 0 0 4px var(--navy-300); }
+.review-quote[aria-expanded="true"] .review-quote__tog { transform: rotate(45deg); }
+.review-quote .is-opening { animation: reviewIn 0.65s cubic-bezier(0.22, 0.7, 0.18, 1) both; }
+@keyframes reviewIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.review-cite {
+  margin: 14px 0 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+/* Homepage band */
+.sec-review { background: var(--color-mist); text-align: center; padding: clamp(80px, 10vw, 128px) 0; }
+.review-band__mark {
+  display: block;
+  height: 36px;
+  margin-bottom: 22px;
+  font-family: var(--font-display);
+  font-size: 84px;
+  line-height: 0.5;
+  color: var(--color-crimson);
+}
+.review-band .review-stars { justify-content: center; margin-bottom: 26px; }
+.review-band .review-quote { max-width: 820px; margin: 0 auto; }
+.review-band .review-quote p { font-size: clamp(23px, 2.4vw, 32px); line-height: 1.4; letter-spacing: -0.008em; text-wrap: balance; }
+.review-band .review-quote__long p { font-size: clamp(19px, 1.75vw, 23px); line-height: 1.6; text-wrap: pretty; }
+.review-band .review-cite { margin-top: 30px; }
+
+/* Last row of the attorney credentials (ICE detention, H-2A) */
+.sec-gina .ledger__row.ledger__row--review { align-items: start; padding-top: 20px; padding-bottom: 22px; }
+.sec-gina .ledger__row--review .ledger__k { display: flex; flex-direction: column; gap: 11px; padding-top: 5px; }
+.ledger__row--review .review-stars svg { width: 11px; height: 11px; }
+.ledger__row--review .review-quote p { font-size: 18.5px; line-height: 1.55; }
+.ledger__row--review .review-cite { margin-top: 12px; }
+
+/* About: a step in "How it actually goes" */
+.page-about .work-item.work-item--review { border-left-color: var(--navy-200); padding-top: 6px; padding-bottom: 6px; }
+.work-item--review .review-stars { margin-bottom: 12px; }
+.work-item--review .review-stars svg { width: 11px; height: 11px; }
+.work-item--review .review-quote p { font-size: 19px; line-height: 1.52; }
+
+@media (max-width: 760px) {
+  .sec-gina .ledger__row--review .ledger__k { flex-direction: row; align-items: center; gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .review-quote, .review-quote__tog { transition: none; }
+  .review-quote .is-opening { animation: none; }
+}
